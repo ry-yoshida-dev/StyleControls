@@ -6,6 +6,9 @@ React controls for choosing lines, and the toolbars, popups and menus they are p
 anywhere in the page. Colors and the font can be changed through the `--sc-*` custom properties of
 [the theme](src/theme/tokens.ts), for the page or for the element the controls are in.
 
+Styles an application gives to elements, such as `button { … }`, do not reach the controls; those given by a class do. The
+class `sc-scope` keeps them out of the elements around the controls as well.
+
 ## Components
 
 | Component | Responsibility |

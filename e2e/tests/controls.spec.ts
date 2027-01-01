@@ -86,3 +86,12 @@ test("keeps a toolbar to one row, and shows the other tools on demand", async ({
   await page.keyboard.press("Escape");
   await expect(more).toHaveAttribute("aria-expanded", "false");
 });
+
+test("keeps the styles an application has for its elements out", async ({ page }) => {
+  await page.addStyleTag({ content: "button { margin: 9px; border: 5px solid red; background: gold; text-transform: uppercase; }" });
+  await page.getByRole("button", { name: "Line", exact: true }).click();
+  const button = page.getByRole("dialog").getByRole("button", { name: "Dashed" });
+  await expect(button).toHaveCSS("margin", "0px");
+  await expect(button).toHaveCSS("text-transform", "none");
+  await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
