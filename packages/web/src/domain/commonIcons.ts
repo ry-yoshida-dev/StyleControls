@@ -30,6 +30,7 @@ export const COMMON_ICONS = {
   chevronUp: [{ path: "M6 12l4-4 4 4" }],
   chevronDown: [{ path: "M6 8l4 4 4-4" }],
   plus: [{ path: "M10 4v12M4 10h12" }],
+  more: [{ path: "M4.500 10h.01M10 10h.01M15.500 10h.01", tone: "accent" }],
   list: [{ path: "M4 6h12M4 10h12M4 14h12" }],
   rename: [{ path: "M4 16l1-4 8.500-8.500 3 3L8 15z" }],
   left: [{ path: "M12 4l-6 6 6 6" }],

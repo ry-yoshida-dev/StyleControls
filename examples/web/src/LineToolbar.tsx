@@ -1,12 +1,12 @@
 import {
   COMMON_ICONS,
+  CompactToolbar,
   DropdownButton,
   Icon,
   LinePicker,
   LineSample,
   MenuButton,
   Popup,
-  Toolbar,
   ToolbarSeparator,
   ToolButton,
   usePopup,
@@ -25,7 +25,7 @@ export function LineToolbar({ style, onChange }: LineToolbarProps): ReactElement
   const { anchor, toggle, close } = usePopup();
   const kind = LINE_KINDS.find(({ value }) => value === style.kind);
   return (
-    <Toolbar label="Line tools">
+    <CompactToolbar label="Line tools" moreLabel="More tools">
       <DropdownButton label="Line" width={120} isOpen={anchor !== null} onToggle={toggle}>
         {kind !== undefined && <LineSample width={kind.width} pattern={kind.pattern} color={style.color} />}
       </DropdownButton>
@@ -63,6 +63,6 @@ export function LineToolbar({ style, onChange }: LineToolbarProps): ReactElement
       <ToolButton label="Reset" isDisabled={style === DEFAULT_STYLE} onClick={() => onChange(DEFAULT_STYLE)}>
         <Icon shapes={COMMON_ICONS.undo} />
       </ToolButton>
-    </Toolbar>
+    </CompactToolbar>
   );
 }

@@ -28,6 +28,29 @@ export const toolbarStyles = `
   color: var(--sc-text);
   font: 13px/1.5 var(--sc-font);
 }
+.sc-compact { position: relative; flex-wrap: nowrap; height: 41px; }
+.sc-compact-tools {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 2px;
+  max-height: 32px;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+.sc-compact > .sc-tool { z-index: 7; }
+.sc-compact[data-open="true"] > .sc-tool { margin-left: auto; background: var(--sc-accent-soft); }
+.sc-compact[data-open="true"] .sc-compact-tools {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  max-height: none;
+  padding: 4px 44px 6px 8px;
+  border-bottom: 1px solid var(--sc-control-line);
+  background: var(--sc-bar);
+  box-shadow: 0 5px 12px #0003;
+}
 .sc-separator { width: 1px; height: 20px; margin: 0 6px; background: var(--sc-line); }
 :is(.sc-tool, .sc-dropdown) { box-sizing: border-box; min-width: 0; color: inherit; font: inherit; cursor: pointer; }
 :is(.sc-tool, .sc-dropdown):focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 1px; }

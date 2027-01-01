@@ -8,6 +8,7 @@ The controls. What they offer and the text they show are given by the applicatio
 
 | Component | Responsibility |
 |-----------|----------------|
+| [CompactToolbar.tsx](CompactToolbar.tsx) | One row of tools, with a button for those without room |
 | [DropdownButton.tsx](DropdownButton.tsx) | Button showing the current choice and opening the others |
 | [Icon.tsx](Icon.tsx) | Line icon |
 | [LinePicker.tsx](LinePicker.tsx) | Lines to choose from |

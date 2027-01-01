@@ -1,4 +1,5 @@
 export { usePopup, type PopupHandle } from "@/behaviors/usePopup.js";
+export { CompactToolbar, type CompactToolbarProps } from "@/components/CompactToolbar.js";
 export { DropdownButton, type DropdownButtonProps } from "@/components/DropdownButton.js";
 export { Icon, type IconProps } from "@/components/Icon.js";
 export { LinePicker, type LinePickerProps } from "@/components/LinePicker.js";

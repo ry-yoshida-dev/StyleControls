@@ -69,3 +69,20 @@ test("keeps a popup inside the window when its content grows", async ({ page }) 
     .poll(async () => ((await popup.boundingBox())?.y ?? 999) + ((await popup.boundingBox())?.height ?? 999))
     .toBeLessThanOrEqual(420);
 });
+
+test("keeps a toolbar to one row, and shows the other tools on demand", async ({ page }) => {
+  const toolbar = page.getByRole("toolbar");
+  const more = page.getByRole("button", { name: "More tools" });
+  const presets = page.getByRole("button", { name: "Presets" });
+  await expect(more).toBeHidden();
+  const height = (await toolbar.boundingBox())?.height;
+  await page.setViewportSize({ width: 190, height: 420 });
+  await expect(more).toBeVisible();
+  expect((await toolbar.boundingBox())?.height).toBe(height);
+  await more.click();
+  await presets.click();
+  await page.getByRole("menuitem", { name: /Threshold/ }).click();
+  await expect(previewLine(page).locator("line")).toHaveAttribute("stroke", "#d62728");
+  await page.keyboard.press("Escape");
+  await expect(more).toHaveAttribute("aria-expanded", "false");
+});
