@@ -55,3 +55,17 @@ test("keeps popups inside a narrow window", async ({ page }) => {
   expect((box?.x ?? 0) + (box?.width ?? 999)).toBeLessThanOrEqual(320);
   expect((box?.y ?? 0) + (box?.height ?? 999)).toBeLessThanOrEqual(420);
 });
+
+test("keeps a popup inside the window when its content grows", async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 420 });
+  await page.getByRole("button", { name: "Line", exact: true }).click();
+  const popup = page.getByRole("dialog", { name: "Line" });
+  await popup.evaluate((panel) => {
+    const content = document.createElement("div");
+    content.style.height = "220px";
+    panel.append(content);
+  });
+  await expect
+    .poll(async () => ((await popup.boundingBox())?.y ?? 999) + ((await popup.boundingBox())?.height ?? 999))
+    .toBeLessThanOrEqual(420);
+});

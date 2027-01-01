@@ -24,10 +24,19 @@ export function Popup({ anchor, label, role, onClose, children }: PopupProps): R
     panel.showPopover();
     // Keys reach the popup from the start; its content may move the focus on.
     panel.focus();
-    const { left, top } = placePopup(anchor, panel.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight });
-    panel.style.left = `${left}px`;
-    panel.style.top = `${top}px`;
-    return () => panel.hidePopover();
+    const place = (): void => {
+      const { left, top } = placePopup(anchor, panel.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight });
+      panel.style.left = `${left}px`;
+      panel.style.top = `${top}px`;
+    };
+    place();
+    // Content that grows, such as on another tab, stays inside the window.
+    const observer = new ResizeObserver(place);
+    observer.observe(panel);
+    return () => {
+      observer.disconnect();
+      panel.hidePopover();
+    };
   }, [anchor]);
 
   useEffect(() => {
