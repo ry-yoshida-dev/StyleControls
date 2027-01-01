@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  color: #191919;
+  font:
+    13px/1.5 "Yu Gothic UI",
+    "Hiragino Sans",
+    sans-serif;
+}
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+}
+section {
+  display: grid;
+  flex: 1 1 300px;
+  place-items: center;
+  min-height: 200px;
+  padding: 0 24px;
+  border: 1px solid #dcdfe3;
+}
+aside {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  width: 264px;
+}
+.line-popup {
+  display: grid;
+  gap: 8px;
+  width: 264px;
+}
