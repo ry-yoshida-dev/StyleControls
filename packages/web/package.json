@@ -1,7 +1,7 @@
 {
   "name": "@style-controls/web",
   "version": "0.1.0",
-  "description": "React controls for choosing colors and lines, with the toolbar, popup and menu parts they are placed in.",
+  "description": "React controls for choosing lines, with the toolbar, popup and menu parts they are placed in.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

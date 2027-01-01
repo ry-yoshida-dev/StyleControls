@@ -47,16 +47,6 @@ export const toolbarStyles = `
 }
 .sc-tool:hover:not(:disabled) { background: var(--sc-hover); }
 .sc-tool[aria-pressed="true"] { background: var(--sc-accent-soft); }
-.sc-tool:has(.sc-color-mark) .sc-icon { height: 17px; margin-bottom: 6px; }
-.sc-color-mark {
-  position: absolute;
-  right: 8px;
-  bottom: 3px;
-  left: 8px;
-  height: 4px;
-  border-radius: 1px;
-  box-shadow: 0 0 0 1px #0003;
-}
 .sc-dropdown {
   display: flex;
   align-items: center;

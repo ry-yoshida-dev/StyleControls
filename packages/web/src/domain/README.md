@@ -8,7 +8,6 @@ Pure TypeScript logic and data of the controls, without React.
 
 | Component | Responsibility |
 |-----------|----------------|
-| [colorPalette.ts](colorPalette.ts) | Colors offered unless others are given |
 | [commonIcons.ts](commonIcons.ts) | Icons of commands that editors of any kind have |
 | [IconShape.ts](IconShape.ts) | Lines an icon is made of |
 | [LineChoice.ts](LineChoice.ts) | Line offered to choose, and its pattern |

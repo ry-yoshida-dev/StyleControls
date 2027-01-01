@@ -1,6 +1,4 @@
 export { usePopup, type PopupHandle } from "@/behaviors/usePopup.js";
-export { ColorButton, type ColorButtonProps } from "@/components/ColorButton.js";
-export { ColorPalette, type ColorPaletteProps } from "@/components/ColorPalette.js";
 export { DropdownButton, type DropdownButtonProps } from "@/components/DropdownButton.js";
 export { Icon, type IconProps } from "@/components/Icon.js";
 export { LinePicker, type LinePickerProps } from "@/components/LinePicker.js";
@@ -11,7 +9,6 @@ export { type MenuItem, PopupMenu, type PopupMenuProps } from "@/components/Popu
 export { Toolbar, type ToolbarProps } from "@/components/Toolbar.js";
 export { ToolbarSeparator } from "@/components/ToolbarSeparator.js";
 export { ToolButton, type ToolButtonProps } from "@/components/ToolButton.js";
-export { COLOR_PALETTE } from "@/domain/colorPalette.js";
 export { COMMON_ICONS } from "@/domain/commonIcons.js";
 export type { IconShape } from "@/domain/IconShape.js";
 export type { LineChoice, LinePattern } from "@/domain/LineChoice.js";

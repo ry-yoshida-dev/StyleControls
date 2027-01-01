@@ -2,7 +2,7 @@
 
 ## Overview
 
-React controls for choosing colors and lines, and the parts they are placed in. They need `ControlStyles` rendered
+React controls for choosing lines, and the toolbars, popups and menus they are placed in. They need `ControlStyles` rendered
 anywhere in the page. Colors and the font can be changed through the `--sc-*` custom properties of
 [the theme](src/theme/tokens.ts), for the page or for the element the controls are in.
 
@@ -18,19 +18,13 @@ anywhere in the page. Colors and the font can be changed through the `--sc-*` cu
 
 ## Examples
 
-Tools for a color and a menu in a toolbar:
+A tool and a menu in a toolbar:
 
 ```tsx
 <Toolbar label="Line tools">
-  <ColorButton
-    label="Line color"
-    icon={<Icon shapes={COMMON_ICONS.rename} />}
-    color={color}
-    defaultColor="#1f77b4"
-    defaultLabel="Automatic"
-    otherLabel="Other color"
-    onSelect={setColor}
-  />
+  <ToolButton label="Undo" onClick={undo}>
+    <Icon shapes={COMMON_ICONS.undo} />
+  </ToolButton>
   <MenuButton label="Save" icon={<Icon shapes={COMMON_ICONS.save} />} groups={[[{ label: "As PNG", onSelect: savePng }]]} />
 </Toolbar>
 ```

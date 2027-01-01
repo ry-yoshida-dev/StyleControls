@@ -4,8 +4,7 @@ import type { LineChoice } from "@style-controls/web";
 export interface LineStyle {
   readonly kind: LineKind;
   readonly width: number;
-  /** As `#rrggbb`, or null for the default color. */
-  readonly color: string | null;
+  readonly color: string;
 }
 
 export type LineKind = "solid" | "dashed" | "dashDot" | "dotted" | "longDash";
@@ -26,5 +25,4 @@ export const LINE_WIDTHS: readonly LineChoice<number>[] = [1, 2, 3, 4, 6, 8].map
   pattern: "solid",
 }));
 
-export const DEFAULT_STYLE: LineStyle = { kind: "dashDot", width: 3, color: null };
-export const DEFAULT_COLOR = "#191919";
+export const DEFAULT_STYLE: LineStyle = { kind: "dashDot", width: 3, color: "#191919" };

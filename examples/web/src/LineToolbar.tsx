@@ -1,5 +1,4 @@
 import {
-  ColorButton,
   COMMON_ICONS,
   DropdownButton,
   Icon,
@@ -14,7 +13,7 @@ import {
 } from "@style-controls/web";
 import type { ReactElement } from "react";
 
-import { DEFAULT_COLOR, DEFAULT_STYLE, LINE_KINDS, LINE_WIDTHS, type LineStyle } from "./LineStyle.js";
+import { DEFAULT_STYLE, LINE_KINDS, LINE_WIDTHS, type LineStyle } from "./LineStyle.js";
 
 export interface LineToolbarProps {
   readonly style: LineStyle;
@@ -24,12 +23,11 @@ export interface LineToolbarProps {
 /** The controls in popups of a toolbar. */
 export function LineToolbar({ style, onChange }: LineToolbarProps): ReactElement {
   const { anchor, toggle, close } = usePopup();
-  const color = style.color ?? DEFAULT_COLOR;
   const kind = LINE_KINDS.find(({ value }) => value === style.kind);
   return (
     <Toolbar label="Line tools">
       <DropdownButton label="Line" width={120} isOpen={anchor !== null} onToggle={toggle}>
-        {kind !== undefined && <LineSample width={kind.width} pattern={kind.pattern} color={color} />}
+        {kind !== undefined && <LineSample width={kind.width} pattern={kind.pattern} color={style.color} />}
       </DropdownButton>
       {anchor !== null && (
         <Popup anchor={anchor} label="Line" role="dialog" onClose={close}>
@@ -38,28 +36,19 @@ export function LineToolbar({ style, onChange }: LineToolbarProps): ReactElement
               label="Kind"
               lines={LINE_KINDS}
               value={style.kind}
-              color={color}
+              color={style.color}
               onSelect={(value) => onChange({ ...style, kind: value })}
             />
             <LinePicker
               label="Width"
               lines={LINE_WIDTHS}
               value={style.width}
-              color={color}
+              color={style.color}
               onSelect={(value) => onChange({ ...style, width: value })}
             />
           </div>
         </Popup>
       )}
-      <ColorButton
-        label="Line color"
-        icon={<Icon shapes={COMMON_ICONS.rename} />}
-        color={style.color}
-        defaultColor={DEFAULT_COLOR}
-        defaultLabel="Automatic"
-        otherLabel="Other color"
-        onSelect={(chosen) => onChange({ ...style, color: chosen })}
-      />
       <ToolbarSeparator />
       <MenuButton
         label="Presets"

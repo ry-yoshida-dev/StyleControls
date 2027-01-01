@@ -3,8 +3,9 @@
 ## Overview
 
 StyleControls has the React controls that editors of tables, graphs and the like share for changing how things look:
-choosing a color, choosing a line by its kind or width, and the toolbars, popups and menus around them. The controls know
-nothing about what they change; the application passes in the lines and colors it has, and the text in its language.
+choosing a line by its kind or width, and the toolbars, popups and menus around it. The controls know nothing about what
+they change; the application passes in the lines it has, and the text in its language. Controls for colors, built on
+these, are in [ColorPicker](https://github.com/ry-yoshida-dev/ColorPicker).
 
 | Package | Role |
 |---------|------|
