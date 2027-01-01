@@ -18,7 +18,7 @@ these, are in [ColorPicker](https://github.com/ry-yoshida-dev/ColorPicker).
 The npm package is attached to each GitHub release as a tarball and is not on the npm registry:
 
 ```bash
-npm install https://github.com/ry-yoshida-dev/StyleControls/releases/download/v0.1.0/style-controls-web-0.1.0.tgz
+npm install https://github.com/ry-yoshida-dev/StyleControls/releases/download/v0.2.0/style-controls-web-0.2.0.tgz
 ```
 
 A package using the controls depends on a version of `@style-controls/web`, and the application pins the release under
@@ -27,7 +27,7 @@ A package using the controls depends on a version of `@style-controls/web`, and 
 ```json
 {
   "overrides": {
-    "@style-controls/web": "https://github.com/ry-yoshida-dev/StyleControls/releases/download/v0.1.0/style-controls-web-0.1.0.tgz"
+    "@style-controls/web": "https://github.com/ry-yoshida-dev/StyleControls/releases/download/v0.2.0/style-controls-web-0.2.0.tgz"
   }
 }
 ```
